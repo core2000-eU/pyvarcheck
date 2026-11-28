@@ -163,7 +163,7 @@ def shorten(obj_in,maxlen=gen_char_limit,reservedchars=[],exc_prepend="",exc_app
     """
     brief shorten [obj_in] smartly; only works for latin alphabet chars
     param [obj_in] STR|BYTES as input
-    param [maxlen] INT the max. length of [obj_in]; NOTE: compares against python's len() function, which specifies codepoints for STR and octets for BYTES, not human-readable chars.
+    param [maxlen] INT the max. length of the returned object; NOTE: compares against python's len() function, which specifies codepoints for STR and octets for BYTES, not human-readable chars.
     param [reservedchars] LIST(STR|BYTES) a list of STR|BYTES which output must not contain
     param [exc_prepend] STR text to prepend when raising an exception
     param [exc_append] STR text to append when raising an exception
@@ -175,13 +175,13 @@ def shorten(obj_in,maxlen=gen_char_limit,reservedchars=[],exc_prepend="",exc_app
             for letter in reservedchars:
                 if isinstance(letter,str): letter=letter.encode("utf-8",errors="ignore")
                 obj_in=obj_in.replace( letter.lower(),b"" ).replace( letter.upper(),b"" )
-            return obj_in
+            return obj_in[:maxlen+1]
         elif isinstance(obj_in,str):
             for letter in shorten_remove_1_str: obj_in=obj_in.replace( letter.lower(),"" ).replace( letter.upper(),"" )
             for letter in reservedchars:
                 if isinstance(letter,bytes): letter=letter.decode("utf-8",errors="ignore")
                 obj_in=obj_in.replace( letter.lower(),"" ).replace( letter.upper(),"" )
-            return obj_in
+            return obj_in[:maxlen+1]
     except Exception as e: helpers.raise_exc_properly(exc=e,funcname=inspect.currentframe().f_code.co_name,exc_prepend=exc_prepend,exc_append=exc_append)
     
 #backend functions
