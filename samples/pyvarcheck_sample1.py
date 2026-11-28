@@ -120,4 +120,16 @@ except pyvarcheck.pyvarcheck_exc as e: print("bool_compatible:"); print(e)
 try: out = pyvarcheck.bool_compatible("troll",convert=True) #-> will raise pyvarcheck.pyvarcheck_exc Exception
 except pyvarcheck.pyvarcheck_exc as e: print("bool_compatible:"); print(e)
 
+#SHORTEN STR/BYTES
+#shortens an input str/bytes object so that it remains readable; mainly by taking out vowels; useful e.g. for logging function names, etc;
+#returns in the same format as input; e.g. stR IN -> str OUT; bytes IN -> bytes OUT;
+#any encode/decode errors in UTF-8 handled are ignored;
+#mind these two optional parameters:
+    #param [maxlen] -> INT -> the max. length of the output object; default:1024**2; NOTE: compares against python's len() function, which specifies codepoints for STR and octets for BYTES, not human-readable chars.
+    #param [reservedchars] -> LIST(STR|BYTES) -> a list of STR|BYTES which output must not contain (removed from output, does not raise an exception)
+my_string = "string_to_be_shortened++"
+my_shortened_string = pyvarcheck.shorten(my_string,maxlen=123456789,reservedchars=["+"])
+print(f"my string: {my_string}")
+print(f"my string (shortened): {my_shortened_string}")
+
 #That's all! Now go look at some cat pictures.
