@@ -26,17 +26,17 @@ import pyvarcheck
 #Every function of pyvarcheck (for a list, see below) has two additional parameters you can use:
 #   exc_prepend     type: STR       description: When the function raises an exception, prepend this string to the exception message
 #   exc_append      type: STR       description: When the function raises an exception, append this string to the exception message
-#   example: pyvarcheck.str_utf8("my_string", exc_prepend="my_string failed pyvarcheck" , exc_append="some appended text")
+#   example: pyvarcheck.utf8("my_string", exc_prepend="my_string failed pyvarcheck" , exc_append="some appended text")
 
 ## 
 ## FUNCTIONS AND FEATURES
 ## 
 
 #check STR for UTF-8 compatibility:
-pyvarcheck.str_utf8("my_string") #-> will return True
-out = pyvarcheck.str_utf8("my_string",convert=True) #-> out will be "my_string"
-try: out = pyvarcheck.str_utf8("invalid code point: \ud800",convert=True) #-> will raise pyvarcheck.pyvarcheck_exc Exception because \ud800 is an invalid UTF-8 code point
-except pyvarcheck.pyvarcheck_exc as e: print("str_utf8:"); print(e)
+pyvarcheck.utf8("my_string") #-> will return True
+out = pyvarcheck.utf8("my_string",convert=True) #-> out will be "my_string"
+try: out = pyvarcheck.utf8("invalid code point: \ud800",convert=True) #-> will raise pyvarcheck.pyvarcheck_exc Exception because \ud800 is an invalid UTF-8 code point
+except pyvarcheck.pyvarcheck_exc as e: print("utf8:"); print(e)
 
 #check input for UUID4 compatibility:
 pyvarcheck.uuid4("9d73edfd-a9d1-4041-9abc-335f059f7280") #-> will return True
